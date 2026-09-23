@@ -1,38 +1,28 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Github, Linkedin, Twitter } from "lucide-react";
 import { useEffect, useRef } from "react";
 
 const footerLinks = {
-  Product: [
-    { name: "Agent capabilities", href: "#features" },
-    { name: "How it works", href: "#how-it-works" },
-    { name: "Pricing", href: "#pricing" },
-    { name: "Integrations", href: "#integrations" },
+  Navegación: [
+    { name: "Inicio", href: "#" },
+    { name: "Servicios", href: "#servicios" },
+    { name: "Proyectos", href: "#proyectos" },
+    { name: "Sobre mí", href: "#sobre-mi" },
+    { name: "Xora", href: "#xora" },
   ],
-  Developers: [
-    { name: "Documentation", href: "#developers" },
-    { name: "Agent SDK", href: "#" },
-    { name: "API Reference", href: "#developers" },
-    { name: "Status", href: "#" },
-  ],
-  Company: [
-    { name: "About", href: "#" },
-    { name: "Blog", href: "#" },
-    { name: "Careers", href: "#", badge: "Hiring" },
-    { name: "Contact", href: "#" },
-  ],
-  Legal: [
-    { name: "Privacy", href: "#" },
-    { name: "Terms", href: "#" },
-    { name: "Security", href: "#security" },
+  Servicios: [
+    { name: "Sistemas a medida", href: "#servicios" },
+    { name: "Desarrollo web", href: "#servicios" },
+    { name: "IA y automatización", href: "#servicios" },
+    { name: "Contacto", href: "#contacto" },
   ],
 };
 
 const socialLinks = [
-  { name: "Twitter", href: "#" },
-  { name: "GitHub", href: "#" },
-  { name: "LinkedIn", href: "#" },
+  { name: "GitHub", href: "https://github.com", Icon: Github },
+  { name: "LinkedIn", href: "https://linkedin.com", Icon: Linkedin },
+  { name: "X", href: "https://x.com", Icon: Twitter },
 ];
 
 function AnimatedWaveCanvas() {
@@ -61,7 +51,7 @@ function AnimatedWaveCanvas() {
       const height = canvas.offsetHeight;
       ctx.clearRect(0, 0, width, height);
 
-      ctx.strokeStyle = "rgba(100, 200, 150, 0.3)";
+      ctx.strokeStyle = "rgba(0, 223, 143, 0.3)";
       ctx.lineWidth = 1;
 
       for (let wave = 0; wave < 3; wave++) {
@@ -93,46 +83,40 @@ function AnimatedWaveCanvas() {
 
 export function FooterSection() {
   return (
-    <footer className="relative bg-black">
-      {/* Panoramic banner image */}
-      <div className="relative w-full h-[340px] md:h-[420px] overflow-hidden">
-        <img
-          src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Upscaled%20Image%20%2810%29-UnDKstODkIENp5xqTYUEpt0Sm8tNOw.png"
-          alt="Bioluminescent landscape"
-          className="w-full h-full object-cover object-center"
-        />
-        {/* Gradient fade to black at bottom */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black" />
-        {/* Subtle dark vignette on sides */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-black/40" />
+    <footer className="relative bg-[#070709]">
+      {/* Onda esmeralda sutil */}
+      <div className="relative h-20 opacity-40" aria-hidden="true">
+        <AnimatedWaveCanvas />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#070709]" />
       </div>
 
-      {/* Footer content — black background, white text */}
+      {/* Footer content */}
       <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
-        {/* Main Footer */}
         <div className="py-16 lg:py-20">
-          <div className="grid grid-cols-2 md:grid-cols-6 gap-12 lg:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8">
             {/* Brand Column */}
-            <div className="col-span-2">
-              <a href="#" className="inline-flex items-center gap-2 mb-6">
-                <span className="text-2xl font-display text-white">COMPUTE</span>
-                <span className="text-xs text-white/40 font-mono">TM</span>
+            <div className="md:col-span-4">
+              <a href="#" className="inline-flex items-center gap-2.5 font-mono font-bold tracking-wider mb-6">
+                <span className="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_10px_#00df8f] animate-pulse" />
+                <span className="text-sm sm:text-base text-white">GUILLE.DEV</span>
               </a>
 
               <p className="text-white/50 leading-relaxed mb-8 max-w-xs text-sm">
-                Autonomous AI agents for distributed computing. Delegate complex tasks to intelligent workers.
+                Software a medida, desarrollo web y automatizaciones con IA para negocios que buscan escalar de verdad.
               </p>
 
               {/* Social Links */}
-              <div className="flex gap-6">
-                {socialLinks.map((link) => (
+              <div className="flex gap-3">
+                {socialLinks.map(({ name, href, Icon }) => (
                   <a
-                    key={link.name}
-                    href={link.href}
-                    className="text-sm text-white/40 hover:text-white transition-colors flex items-center gap-1 group"
+                    key={name}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={name}
+                    className="w-10 h-10 rounded-full bg-zinc-900 border border-border flex items-center justify-center text-zinc-400 hover:text-white hover:border-primary transition"
                   >
-                    {link.name}
-                    <ArrowUpRight className="w-3 h-3 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+                    <Icon className="w-4 h-4" />
                   </a>
                 ))}
               </div>
@@ -140,41 +124,62 @@ export function FooterSection() {
 
             {/* Link Columns */}
             {Object.entries(footerLinks).map(([title, links]) => (
-              <div key={title}>
-                <h3 className="text-sm font-medium text-white mb-6">{title}</h3>
+              <div key={title} className="md:col-span-3">
+                <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-500 mb-6">
+                  {title}
+                </h3>
                 <ul className="space-y-4">
                   {links.map((link) => (
                     <li key={link.name}>
                       <a
                         href={link.href}
-                        className="text-sm text-white/40 hover:text-white transition-colors inline-flex items-center gap-2"
+                        className="text-sm text-zinc-300 hover:text-primary transition-colors inline-flex items-center gap-2"
                       >
                         {link.name}
-                        {"badge" in link && link.badge && (
-                          <span className="text-xs px-2 py-0.5 bg-white text-black rounded-full">
-                            {link.badge}
-                          </span>
-                        )}
                       </a>
                     </li>
                   ))}
                 </ul>
               </div>
             ))}
+
+            {/* Conectemos */}
+            <div className="md:col-span-2 flex flex-col md:items-end justify-between">
+              <div className="flex flex-col gap-4">
+                <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-500 md:text-right">
+                  Conectemos
+                </h3>
+                <a
+                  href="mailto:hola@guillet.dev"
+                  className="inline-flex items-center gap-1 text-sm text-zinc-300 hover:text-primary transition-colors"
+                >
+                  hola@guillet.dev
+                  <ArrowUpRight className="w-3 h-3" />
+                </a>
+                <a
+                  href="#contacto"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary hover:bg-[#02c77f] text-primary-foreground font-bold text-xs transition-all shadow-[0_4px_18px_rgba(0,223,143,0.25)] hover:-translate-y-0.5"
+                >
+                  Hablemos
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
 
         {/* Bottom Bar */}
         <div className="py-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-white/30">
-            &copy; 2025 COMPUTE. All rights reserved.
+            &copy; 2026 Guille · Founder @ Xora
           </p>
 
           <div className="flex items-center gap-4 text-sm text-white/30">
             <span className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#eca8d6]" />
-              All agents operational
+              <span className="w-2 h-2 rounded-full bg-primary" />
+              Disponible para proyectos
             </span>
+            <span className="font-mono text-white/20">guillet.dev</span>
           </div>
         </div>
       </div>

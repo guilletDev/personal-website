@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
-
-const words = ["automate", "delegate", "execute", "scale"];
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight } from "lucide-react";
+import { AsciiScene } from "./ascii-scene";
 
 function BlurWord({ word, trigger }: { word: string; trigger: number }) {
   const letters = word.split("");
@@ -61,8 +61,8 @@ function BlurWord({ word, trigger }: { word: string; trigger: number }) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [trigger]);
 
-  // gradient colours cycling across letter positions
-  const gradientColors = ["#eca8d6", "#a78bfa", "#67e8f9", "#fbbf24", "#eca8d6"];
+  // gradient colours cycling across letter positions — rampa esmeralda
+  const gradientColors = ["#00df8f", "#34d399", "#6ee7b7", "#02c77f", "#00df8f"];
 
   return (
     <>
@@ -92,7 +92,7 @@ function BlurWord({ word, trigger }: { word: string; trigger: number }) {
               display: "inline-block",
               opacity: letterStates[i]?.opacity ?? 0,
               filter: `blur(${letterStates[i]?.blur ?? 20}px)`,
-              color: showGradient ? `rgb(${r},${g},${b})` : "white",
+              color: showGradient ? `rgb(${r},${g},${b})` : "#00df8f",
               transition: "color 0.4s ease",
             }}
           >
@@ -106,121 +106,87 @@ function BlurWord({ word, trigger }: { word: string; trigger: number }) {
 
 export function HeroSection() {
   const [isVisible, setIsVisible] = useState(false);
-  const [wordIndex, setWordIndex] = useState(0);
 
   useEffect(() => {
     setIsVisible(true);
   }, []);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setWordIndex((prev) => (prev + 1) % words.length);
-    }, 2500);
-    return () => clearInterval(interval);
-  }, []);
-
   return (
-    <section className="relative min-h-screen flex flex-col justify-center items-start overflow-hidden bg-black">
-      {/* Background video */}
-      <div className="absolute inset-0 z-0">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          aria-hidden="true"
-          className="w-full h-full object-cover object-center opacity-80"
-        >
-          <source src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/bg-hero-0BnFGdr81Ifnj3WbBZoNt1KE4D5DMT.mp4" type="video/mp4" />
-        </video>
-        {/* Subtle overlay to ensure text readability on the left */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/60" />
+    <section className="relative min-h-screen flex flex-col justify-center items-start overflow-hidden bg-background bg-grid-tech">
+      {/* Ambient glow esmeralda */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[350px] bg-primary/10 rounded-full blur-[130px] pointer-events-none" />
+
+      {/* Composición técnica: torus knot ASCII animado, lado derecho */}
+      <div className="absolute inset-0 hidden lg:block pointer-events-none" aria-hidden="true">
+        <div className="absolute inset-y-0 right-0 w-[48%]">
+          <AsciiScene />
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
+        </div>
       </div>
 
-      {/* Subtle grid lines */}
-      <div className="absolute inset-0 z-[2] overflow-hidden pointer-events-none opacity-20">
-        {[...Array(8)].map((_, i) => (
-          <div
-            key={`h-${i}`}
-            className="absolute h-px bg-white/10"
-            style={{
-              top: `${12.5 * (i + 1)}%`,
-              left: 0,
-              right: 0,
-            }}
-          />
-        ))}
-        {[...Array(12)].map((_, i) => (
-          <div
-            key={`v-${i}`}
-            className="absolute w-px bg-white/10"
-            style={{
-              left: `${8.33 * (i + 1)}%`,
-              top: 0,
-              bottom: 0,
-            }}
-          />
-        ))}
-      </div>
-      
       <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 lg:px-12 py-32 lg:py-40">
-        <div className="lg:max-w-[55%]">
         {/* Eyebrow */}
-        <div 
+        <div
           className={`mb-8 transition-all duration-700 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
           }`}
         >
-          <span className="inline-flex items-center gap-3 text-sm font-mono text-white/60">
-            <span className="w-8 h-px bg-white/30" />
-            Autonomous AI agents for distributed computing
-          </span>
+          <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-zinc-500">
+            <span className="tracking-wider">// SOFTWARE DEVELOPER · FOUNDER @XORA</span>
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary text-[11px] font-medium tracking-wide">
+              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-ping" />
+              DISPONIBLE PARA PROYECTOS
+            </span>
+          </div>
         </div>
-        
+
         {/* Main headline */}
-        <div className="mb-12">
-          <h1 
-            className={`text-left text-[clamp(2rem,6vw,7rem)] font-display leading-[0.92] tracking-tight text-white transition-all duration-1000 ${
+        <div className="mb-10">
+          <h1
+            className={`text-left text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-[1.08] transition-all duration-1000 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
-            <span className="block whitespace-nowrap">Distributed compute,</span>
-            <span className="block whitespace-nowrap">
-              agents that{" "}
-              <span className="relative inline-block">
-                <BlurWord word={words[wordIndex]} trigger={wordIndex} />
-              </span>
-            </span>
+            Construyo sistemas <br className="hidden sm:inline" />
+            <span className="inline-block">
+              <BlurWord word="a medida" trigger={0} />
+            </span>{" "}
+            y webs <br className="hidden sm:inline" />
+            para negocios<span className="typing-cursor" />
           </h1>
         </div>
+
+        {/* Subtítulo */}
+        <p
+          className={`text-base sm:text-xl text-muted-foreground max-w-2xl leading-relaxed mb-12 transition-all duration-1000 delay-200 ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+          }`}
+        >
+          Desarrollo software para resolver necesidades concretas de cada negocio.
+        </p>
+
+        {/* CTAs */}
+        <div
+          className={`flex flex-wrap items-center gap-4 sm:gap-6 transition-all duration-1000 delay-300 ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+          }`}
+        >
+          <a
+            href="#contacto"
+            className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-primary hover:bg-[#02c77f] text-primary-foreground font-bold text-sm sm:text-base transition-all shadow-[0_4px_22px_rgba(0,223,143,0.3)] hover:-translate-y-0.5 active:translate-y-0"
+          >
+            Hablemos de tu proyecto
+            <ArrowRight className="w-4 h-4" />
+          </a>
+          <a
+            href="#proyectos"
+            className="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-card hover:bg-[#18181f] text-zinc-300 hover:text-white border border-border font-semibold text-sm sm:text-base transition-all"
+          >
+            Ver proyectos
+          </a>
         </div>
       </div>
-      
-      {/* Stats — 3 metrics static, no auto-scroll */}
-      <div 
-        className={`absolute bottom-12 left-0 right-0 px-6 lg:px-12 transition-all duration-700 delay-500 ${
-          isVisible ? "opacity-100" : "opacity-0"
-        }`}
-      >
-        <div className="max-w-[1400px] mx-auto flex items-start gap-10 lg:gap-20">
-          {[
-            { value: "3500+", label: "autonomous agents active" },
-            { value: "99.7%", label: "distributed uptime" },
-            { value: "<50ms", label: "execution latency" },
-          ].map((stat) => (
-            <div key={stat.label} className="flex flex-col gap-2">
-              <span className="text-3xl lg:text-4xl font-display text-white">{stat.value}</span>
-              <span className="text-xs text-white/50 leading-tight">
-                {stat.label}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Scroll indicator */}
-
     </section>
   );
 }

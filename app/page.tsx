@@ -1,15 +1,12 @@
+import { Toaster } from "sonner";
 import { Navigation } from "@/components/landing/navigation";
 import { HeroSection } from "@/components/landing/hero-section";
-import { FeaturesSection } from "@/components/landing/features-section";
-import { HowItWorksSection } from "@/components/landing/how-it-works-section";
-import { InfrastructureSection } from "@/components/landing/infrastructure-section";
-import { MetricsSection } from "@/components/landing/metrics-section";
-import { IntegrationsSection } from "@/components/landing/integrations-section";
-import { SecuritySection } from "@/components/landing/security-section";
-import { DevelopersSection } from "@/components/landing/developers-section";
-import { TestimonialsSection } from "@/components/landing/testimonials-section";
-import { PricingSection } from "@/components/landing/pricing-section";
-import { CtaSection } from "@/components/landing/cta-section";
+import { ServicesSection } from "@/components/landing/services-section";
+import { ProjectsSection } from "@/components/landing/projects-section";
+import { ProcessSection } from "@/components/landing/process-section";
+import { AboutSection } from "@/components/landing/about-section";
+import { XoraSection } from "@/components/landing/xora-section";
+import { ContactSection } from "@/components/landing/contact-section";
 import { FooterSection } from "@/components/landing/footer-section";
 
 export default function Home() {
@@ -17,17 +14,23 @@ export default function Home() {
     <main className="relative min-h-screen overflow-x-hidden">
       <Navigation />
       <HeroSection />
-      <FeaturesSection />
-      <HowItWorksSection />
-      <InfrastructureSection />
-      <MetricsSection />
-      <IntegrationsSection />
-      <SecuritySection />
-      <DevelopersSection />
-      <TestimonialsSection />
-      <PricingSection />
-      <CtaSection />
+      <ServicesSection />
+      <ProjectsSection />
+      <ProcessSection />
+      <AboutSection />
+      <XoraSection />
+      <ContactSection />
       <FooterSection />
+      <Toaster
+        position="top-center"
+        toastOptions={{
+          style: {
+            background: "#141416",
+            color: "#f1f5f9",
+            border: "1px solid rgba(255, 255, 255, 0.08)",
+          },
+        }}
+      />
     </main>
   );
 }
