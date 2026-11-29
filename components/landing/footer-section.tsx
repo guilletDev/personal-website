@@ -150,7 +150,7 @@ export function FooterSection() {
                   Conectemos
                 </h3>
                 <a
-                  href="mailto:hola@guillet.dev"
+                  href="mailto:guilletdev@gmail.com"
                   className="inline-flex items-center gap-1 text-sm text-zinc-300 hover:text-primary transition-colors"
                 >
                   hola@guillet.dev
@@ -158,7 +158,7 @@ export function FooterSection() {
                 </a>
                 <a
                   href="#contacto"
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary hover:bg-[#02c77f] text-primary-foreground font-bold text-xs transition-all shadow-[0_4px_18px_rgba(0,223,143,0.25)] hover:-translate-y-0.5"
+                  className="inline-flex w-fit items-center gap-2 px-6 py-2.5 rounded-full bg-primary hover:bg-[#02c77f] text-primary-foreground font-bold text-xs transition-all shadow-[0_4px_18px_rgba(0,223,143,0.25)] hover:-translate-y-0.5"
                 >
                   Hablemos
                   <span aria-hidden="true">→</span>
