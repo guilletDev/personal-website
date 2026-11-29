@@ -58,8 +58,19 @@ export function ProjectsSection() {
                   {/* Información */}
                   <div className="lg:col-span-6 flex flex-col justify-between">
                     <div>
-                      <div className="font-mono text-xs text-primary tracking-wider uppercase mb-3">
-                        {project.category}
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div className="font-mono text-xs text-primary tracking-wider uppercase">
+                          {project.category}
+                        </div>
+                        <span
+                          className={`px-2.5 py-1 rounded-full text-[10px] font-mono font-bold tracking-wide ${
+                            project.plan.premium
+                              ? "bg-primary/10 border border-primary/25 text-primary"
+                              : "bg-zinc-900 border border-zinc-800 text-zinc-300"
+                          }`}
+                        >
+                          {project.plan.label}
+                        </span>
                       </div>
                       <h3 className="text-2xl sm:text-4xl font-extrabold text-white mb-4 group-hover:text-primary transition-colors">
                         {project.name}

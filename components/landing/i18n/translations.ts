@@ -82,6 +82,7 @@ const es = {
           "SaaS multi-tenant de catálogos digitales con panel de administración, compresión de imágenes WebP del lado del cliente, precios por variantes y cierre de pedidos por WhatsApp.",
         tags: ["Next.js", "TypeScript", "Supabase", "WhatsApp API"],
         cta: "Visitar catalix.app",
+        plan: { label: "Plan Dinámica", premium: false },
       },
       {
         category: "HERRAMIENTA DE GESTIÓN & ESCALABILIDAD",
@@ -90,6 +91,7 @@ const es = {
           "Herramienta especializada para calcular costos exactos de ingredientes, mermas de producción y márgenes de ganancia reales en gastronomía dulce y panadería.",
         tags: ["TypeScript", "React", "Calculadoras dinámicas", "Export PDF/Excel"],
         cta: "Visitar costorepostero.com",
+        plan: { label: "Plan Premium", premium: true },
       },
       {
         category: "DESARROLLO WEB & CATÁLOGO DIGITAL",
@@ -98,6 +100,7 @@ const es = {
           "Catálogo digital de alta conversión y experiencia visual fluida para panadería artesanal. Optimizado para smartphones con ruteo directo a pedidos de WhatsApp.",
         tags: ["Web Design", "Mobile First", "SEO Local", "Fast CDN"],
         cta: "Visitar maryalamasa.com",
+        plan: { label: "Plan Dinámica", premium: false },
       },
     ],
   },
@@ -410,6 +413,7 @@ const en: typeof es = {
           "Multi-tenant SaaS for digital catalogs with an admin panel, client-side WebP image compression, variant-based pricing, and WhatsApp order checkout.",
         tags: ["Next.js", "TypeScript", "Supabase", "WhatsApp API"],
         cta: "Visit catalix.app",
+        plan: { label: "Dynamic Plan", premium: false },
       },
       {
         category: "MANAGEMENT & SCALABILITY TOOL",
@@ -418,6 +422,7 @@ const en: typeof es = {
           "A specialized tool to calculate exact ingredient costs, production waste, and real profit margins for pastry and bakery businesses.",
         tags: ["TypeScript", "React", "Dynamic calculators", "PDF/Excel export"],
         cta: "Visit costorepostero.com",
+        plan: { label: "Premium Plan", premium: true },
       },
       {
         category: "WEB DEVELOPMENT & DIGITAL CATALOG",
@@ -426,6 +431,7 @@ const en: typeof es = {
           "A high-conversion digital catalog with a fluid visual experience for an artisan bakery. Optimized for smartphones with direct WhatsApp order routing.",
         tags: ["Web Design", "Mobile First", "Local SEO", "Fast CDN"],
         cta: "Visit maryalamasa.com",
+        plan: { label: "Dynamic Plan", premium: false },
       },
     ],
   },
