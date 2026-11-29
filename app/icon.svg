@@ -1,0 +1,7 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- GT · Guille Trobiani · dark #09090b + esmeralda #00df8f -->
+  <rect width="64" height="64" rx="14" fill="#09090b"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#00df8f" stroke-opacity="0.3" stroke-width="2"/>
+  <path d="M31.4 24.6A10.5 10.5 0 1 0 34.5 32H26" stroke="#00df8f" stroke-width="6"/>
+  <path d="M40 21.5H54M47 21.5V45.5" stroke="#00df8f" stroke-width="6"/>
+</svg>

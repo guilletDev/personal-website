@@ -3,9 +3,11 @@ import { Navigation } from "@/components/landing/navigation";
 import { HeroSection } from "@/components/landing/hero-section";
 import { ServicesSection } from "@/components/landing/services-section";
 import { ProjectsSection } from "@/components/landing/projects-section";
+import { PlansSection } from "@/components/landing/plans-section";
 import { ProcessSection } from "@/components/landing/process-section";
 import { AboutSection } from "@/components/landing/about-section";
 import { XoraSection } from "@/components/landing/xora-section";
+import { FaqSection } from "@/components/landing/faq-section";
 import { ContactSection } from "@/components/landing/contact-section";
 import { FooterSection } from "@/components/landing/footer-section";
 
@@ -16,9 +18,11 @@ export default function Home() {
       <HeroSection />
       <ServicesSection />
       <ProjectsSection />
+      <PlansSection />
       <ProcessSection />
       <AboutSection />
       <XoraSection />
+      <FaqSection />
       <ContactSection />
       <FooterSection />
       <Toaster

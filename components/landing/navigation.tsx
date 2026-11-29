@@ -2,20 +2,22 @@
 
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 
 const navLinks = [
   { name: "Inicio", href: "#" },
   { name: "Servicios", href: "#servicios" },
-  { name: "Proyectos", href: "#proyectos" },
+  { name: "Trabajos", href: "#proyectos" },
+  { name: "Planes", href: "#planes" },
   { name: "Sobre mí", href: "#sobre-mi" },
-  { name: "Xora", href: "#xora" },
+  { name: "Preguntas", href: "#preguntas" },
   { name: "Contacto", href: "#contacto" },
 ];
 
 export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [lang, setLang] = useState<"es" | "en">("es");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -50,12 +52,12 @@ export function Navigation() {
           <a href="#" className="flex items-center gap-2.5 font-mono font-bold tracking-wider group">
             <span className="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_10px_#00df8f] animate-pulse" />
             <span className="text-sm sm:text-base text-white group-hover:text-primary transition-colors">
-              GUILLE.DEV
+              Guille Trobiani
             </span>
           </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-8">
             {navLinks.map((link) => (
               <a
                 key={link.name}
@@ -74,15 +76,41 @@ export function Navigation() {
             ))}
           </div>
 
-          {/* Desktop CTA */}
-          <div className="hidden md:flex items-center gap-4">
+          {/* Desktop CTA & Language Pill */}
+          <div className="hidden lg:flex items-center gap-4">
+            {/* Language Pill — solo visual por ahora */}
+            <div className="flex items-center bg-zinc-900 border border-border rounded-full p-1 text-[11px] font-mono text-zinc-400">
+              <button
+                type="button"
+                onClick={() => setLang("es")}
+                className={
+                  lang === "es"
+                    ? "px-2.5 py-0.5 rounded-full bg-primary text-primary-foreground font-bold cursor-pointer"
+                    : "px-2.5 py-0.5 rounded-full hover:text-white cursor-pointer transition"
+                }
+              >
+                ES
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang("en")}
+                className={
+                  lang === "en"
+                    ? "px-2.5 py-0.5 rounded-full bg-primary text-primary-foreground font-bold cursor-pointer"
+                    : "px-2.5 py-0.5 rounded-full hover:text-white cursor-pointer transition"
+                }
+              >
+                EN
+              </button>
+            </div>
             <Button
               asChild
               size="sm"
-              className="rounded-full bg-primary hover:bg-[#02c77f] text-primary-foreground px-5 h-9 text-xs font-semibold shadow-[0_4px_18px_rgba(0,223,143,0.25)] hover:-translate-y-0.5 active:translate-y-0 transition-all"
+              className="group rounded-full bg-primary hover:bg-[#02c77f] text-primary-foreground px-5 h-9 text-xs font-semibold shadow-[0_4px_18px_rgba(0,223,143,0.25)] hover:-translate-y-0.5 active:translate-y-0 transition-all"
             >
               <a href="#contacto">
                 Hablemos
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
               </a>
             </Button>
           </div>
@@ -90,7 +118,7 @@ export function Navigation() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className={`md:hidden p-2 rounded-md transition-colors duration-500 z-[60] ${
+            className={`lg:hidden p-2 rounded-md transition-colors duration-500 z-[60] ${
               isScrolled || isMobileMenuOpen ? "text-foreground" : "text-white"
             }`}
             aria-label={isMobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
@@ -107,7 +135,7 @@ export function Navigation() {
 
       {/* Mobile Menu - Full Screen Overlay */}
       <div
-        className={`md:hidden fixed inset-0 bg-background z-40 transition-all duration-500 ${
+        className={`lg:hidden fixed inset-0 bg-background z-40 transition-all duration-500 ${
           isMobileMenuOpen
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
@@ -145,10 +173,11 @@ export function Navigation() {
           >
             <Button
               asChild
-              className="flex-1 bg-primary hover:bg-[#02c77f] text-primary-foreground rounded-full h-14 text-base font-semibold"
+              className="group flex-1 bg-primary hover:bg-[#02c77f] text-primary-foreground rounded-full h-14 text-base font-semibold"
             >
               <a href="#contacto" onClick={() => setIsMobileMenuOpen(false)}>
                 Hablemos
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
               </a>
             </Button>
             <Button

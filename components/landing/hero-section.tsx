@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { AsciiScene } from "./ascii-scene";
 
 function BlurWord({ word, trigger }: { word: string; trigger: number }) {
   const letters = word.split("");
@@ -96,13 +95,35 @@ function BlurWord({ word, trigger }: { word: string; trigger: number }) {
               transition: "color 0.4s ease",
             }}
           >
-            {char}
+            {/* espacio como nbsp: un espacio inline-block colapsa a ancho 0 */}
+            {char === " " ? "\u00A0" : char}
           </span>
         );
       })}
     </>
   );
 }
+
+const techCards = [
+  {
+    tag: "// TECNOLOGÍA",
+    indicator: <span className="w-2 h-2 rounded-full bg-emerald-500" />,
+    title: "Fullstack Moderno",
+    stack: "Next.js 15 · TypeScript · Tailwind · Node",
+  },
+  {
+    tag: "// AUTOMATIZACIÓN",
+    indicator: <span className="text-primary font-mono text-xs">⚡ API</span>,
+    title: "Agentes & Flujos IA",
+    stack: "OpenAI · n8n · WhatsApp Business API",
+  },
+  {
+    tag: "// BASE DE DATOS",
+    indicator: <span className="w-2 h-2 rounded-full bg-cyan-400" />,
+    title: "Escalabilidad & Datos",
+    stack: "PostgreSQL · Supabase · Redis · Cloudflare",
+  },
+];
 
 export function HeroSection() {
   const [isVisible, setIsVisible] = useState(false);
@@ -116,75 +137,94 @@ export function HeroSection() {
       {/* Ambient glow esmeralda */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[350px] bg-primary/10 rounded-full blur-[130px] pointer-events-none" />
 
-      {/* Composición técnica: torus knot ASCII animado, lado derecho */}
-      <div className="absolute inset-0 hidden lg:block pointer-events-none" aria-hidden="true">
-        <div className="absolute inset-y-0 right-0 w-[48%]">
-          <AsciiScene />
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/40 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
-        </div>
-      </div>
-
       <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 lg:px-12 py-32 lg:py-40">
-        {/* Eyebrow */}
-        <div
-          className={`mb-8 transition-all duration-700 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-          }`}
-        >
-          <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-zinc-500">
-            <span className="tracking-wider">// SOFTWARE DEVELOPER · FOUNDER @XORA</span>
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary text-[11px] font-medium tracking-wide">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-ping" />
-              DISPONIBLE PARA PROYECTOS
-            </span>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          {/* Hero Text Content */}
+          <div className="lg:col-span-8 flex flex-col items-start">
+            {/* Eyebrow */}
+            <div
+              className={`mb-8 transition-all duration-700 ${
+                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              }`}
+            >
+              <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-zinc-500">
+                {/* EN (i18n futuro): "// SOFTWARE DEVELOPER · FOUNDER @XORA" */}
+                <span className="tracking-wider">// DESARROLLADOR DE SOFTWARE · FUNDADOR DE XORA</span>
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary text-[11px] font-medium tracking-wide">
+                  <span className="w-1.5 h-1.5 rounded-full bg-primary animate-ping" />
+                  DISPONIBLE PARA PROYECTOS
+                </span>
+              </div>
+            </div>
+
+            {/* Main headline */}
+            <div className="mb-10">
+              <h1
+                className={`text-left text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-[1.08] transition-all duration-1000 ${
+                  isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+                }`}
+              >
+                Construyo sistemas <br className="hidden sm:inline" />
+                <span className="inline-block">
+                  <BlurWord word="a medida" trigger={0} />
+                </span>{" "}
+                y webs <br className="hidden sm:inline" />
+                para negocios<span className="typing-cursor" />
+              </h1>
+            </div>
+
+            {/* Subtítulo */}
+            <p
+              className={`text-base sm:text-xl text-muted-foreground max-w-2xl leading-relaxed mb-12 transition-all duration-1000 delay-200 ${
+                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              }`}
+            >
+              Desarrollo software para resolver necesidades concretas de cada negocio. Del diagnóstico a producción, trabajando directo con vos, sin intermediarios ni humo.
+            </p>
+
+            {/* CTAs */}
+            <div
+              className={`flex flex-wrap items-center gap-4 sm:gap-6 transition-all duration-1000 delay-300 ${
+                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              }`}
+            >
+              <a
+                href="#contacto"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-primary hover:bg-[#02c77f] text-primary-foreground font-bold text-sm sm:text-base transition-all shadow-[0_4px_22px_rgba(0,223,143,0.3)] hover:-translate-y-0.5 active:translate-y-0"
+              >
+                Hablemos de tu proyecto
+                <ArrowRight className="w-4 h-4" />
+              </a>
+              <a
+                href="#proyectos"
+                className="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-card hover:bg-[#18181f] text-zinc-300 hover:text-white border border-border font-semibold text-sm sm:text-base transition-all"
+              >
+                Ver proyectos
+              </a>
+            </div>
           </div>
-        </div>
 
-        {/* Main headline */}
-        <div className="mb-10">
-          <h1
-            className={`text-left text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-[1.08] transition-all duration-1000 ${
-              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-            }`}
-          >
-            Construyo sistemas <br className="hidden sm:inline" />
-            <span className="inline-block">
-              <BlurWord word="a medida" trigger={0} />
-            </span>{" "}
-            y webs <br className="hidden sm:inline" />
-            para negocios<span className="typing-cursor" />
-          </h1>
-        </div>
-
-        {/* Subtítulo */}
-        <p
-          className={`text-base sm:text-xl text-muted-foreground max-w-2xl leading-relaxed mb-12 transition-all duration-1000 delay-200 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-          }`}
-        >
-          Desarrollo software para resolver necesidades concretas de cada negocio.
-        </p>
-
-        {/* CTAs */}
-        <div
-          className={`flex flex-wrap items-center gap-4 sm:gap-6 transition-all duration-1000 delay-300 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-          }`}
-        >
-          <a
-            href="#contacto"
-            className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-primary hover:bg-[#02c77f] text-primary-foreground font-bold text-sm sm:text-base transition-all shadow-[0_4px_22px_rgba(0,223,143,0.3)] hover:-translate-y-0.5 active:translate-y-0"
-          >
-            Hablemos de tu proyecto
-            <ArrowRight className="w-4 h-4" />
-          </a>
-          <a
-            href="#proyectos"
-            className="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-card hover:bg-[#18181f] text-zinc-300 hover:text-white border border-border font-semibold text-sm sm:text-base transition-all"
-          >
-            Ver proyectos
-          </a>
+          {/* Hero Right: Interactive Technical Stack Badges */}
+          <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-center lg:items-end justify-center gap-4">
+            {techCards.map((card, i) => (
+              <div
+                key={card.tag}
+                className={`w-full max-w-[280px] transition-all duration-1000 ${
+                  isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+                }`}
+                style={{ transitionDelay: isVisible ? `${400 + i * 150}ms` : "0ms" }}
+              >
+                <div className="w-full p-4 rounded-2xl bg-card/90 border border-border hover:border-primary/40 backdrop-blur-md transition-all duration-300 hover:-translate-y-1">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="font-mono text-[11px] text-zinc-500">{card.tag}</span>
+                    {card.indicator}
+                  </div>
+                  <div className="text-sm font-semibold text-white">{card.title}</div>
+                  <div className="text-xs text-zinc-400 mt-1">{card.stack}</div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -2,17 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SectionHeader } from "./section-header";
-import { XoraPedidosMockup, CostoReposteroMockup, MaryMasaMockup } from "./project-visuals";
+import { CatalixMockup, CostoReposteroMockup, MaryMasaMockup } from "./project-visuals";
 
 const projects = [
   {
-    category: "SISTEMA SAAS & E-COMMERCE",
-    name: "Xora Pedidos",
+    category: "SAAS MULTI-TENANT & CATÁLOGOS DIGITALES",
+    name: "Catalix",
     description:
-      "Catálogo interactivo y sistema centralizado de pedidos para negocios gastronómicos. Reduce drásticamente los tiempos de toma de pedidos por WhatsApp y sincroniza cocina con caja en tiempo real.",
+      "SaaS multi-tenant de catálogos digitales con panel de administración, compresión de imágenes WebP del lado del cliente, precios por variantes y cierre de pedidos por WhatsApp.",
     tags: ["Next.js", "TypeScript", "Supabase", "WhatsApp API"],
-    cta: "Ver caso de estudio",
-    Visual: XoraPedidosMockup,
+    cta: "Visitar catalix.app",
+    ctaHref: "https://catalix.app",
+    Visual: CatalixMockup,
   },
   {
     category: "HERRAMIENTA DE GESTIÓN & ESCALABILIDAD",
@@ -20,7 +21,8 @@ const projects = [
     description:
       "Herramienta especializada para calcular costos exactos de ingredientes, mermas de producción y márgenes de ganancia reales en gastronomía dulce y panadería.",
     tags: ["TypeScript", "React", "Calculadoras dinámicas", "Export PDF/Excel"],
-    cta: "Ver demo en vivo",
+    cta: "Visitar costorepostero.com",
+    ctaHref: "https://www.costorepostero.com/",
     Visual: CostoReposteroMockup,
   },
   {
@@ -29,7 +31,8 @@ const projects = [
     description:
       "Catálogo digital de alta conversión y experiencia visual fluida para panadería artesanal. Optimizado para smartphones con ruteo directo a pedidos de WhatsApp.",
     tags: ["Web Design", "Mobile First", "SEO Local", "Fast CDN"],
-    cta: "Visitar sitio web",
+    cta: "Visitar maryalamasa.com",
+    ctaHref: "https://maryalamasa.com/",
     Visual: MaryMasaMockup,
   },
 ];
@@ -58,9 +61,9 @@ export function ProjectsSection() {
     >
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
         <SectionHeader
-          eyebrow="02 · PROYECTOS"
-          title="Algunas cosas que estoy construyendo."
-          description="Productos y casos reales donde el diseño de producto, el código y la visión de negocio se encuentran."
+          eyebrow="02 · TRABAJOS"
+          title="Trabajos reales, corriendo en producción."
+          description="Sistemas y webs desarrollados para resolver desafíos concretos de negocios distintos, funcionando hoy en producción y generando valor real."
           visible={isVisible}
         />
 
@@ -101,7 +104,9 @@ export function ProjectsSection() {
                     </div>
                     <div>
                       <a
-                        href="#contacto"
+                        href={project.ctaHref}
+                        target={project.ctaHref.startsWith("http") ? "_blank" : undefined}
+                        rel={project.ctaHref.startsWith("http") ? "noopener noreferrer" : undefined}
                         className="inline-flex items-center gap-2 text-sm font-bold font-mono text-primary group-hover:translate-x-1 transition-transform"
                       >
                         <span>{project.cta}</span>
@@ -110,9 +115,17 @@ export function ProjectsSection() {
                     </div>
                   </div>
 
-                  {/* Mockup visual */}
+                  {/* Mockup visual — clickeable, redirige al sitio del proyecto */}
                   <div className="lg:col-span-6">
-                    <Visual />
+                    <a
+                      href={project.ctaHref}
+                      target={project.ctaHref.startsWith("http") ? "_blank" : undefined}
+                      rel={project.ctaHref.startsWith("http") ? "noopener noreferrer" : undefined}
+                      aria-label={`Visitar ${project.name}`}
+                      className="block cursor-pointer"
+                    >
+                      <Visual />
+                    </a>
                   </div>
                 </div>
               </article>

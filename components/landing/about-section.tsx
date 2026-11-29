@@ -42,9 +42,9 @@ export function AboutSection() {
             <div className="relative rounded-3xl bg-[#141419] border border-border p-6 overflow-hidden shadow-2xl">
               <div className="flex items-center justify-between mb-6 font-mono text-xs text-zinc-400">
                 <span className="px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-primary">
-                  Salta / Buenos Aires, AR
+                  Salta, Argentina
                 </span>
-                <span className="text-zinc-500">Founder & Builder</span>
+                <span className="text-zinc-500">Fundador & Creador de Productos</span>
               </div>
 
               <div className="aspect-[4/5] rounded-2xl bg-gradient-to-b from-zinc-800/60 to-zinc-950 border border-border p-6 flex flex-col justify-between relative overflow-hidden">
@@ -73,12 +73,12 @@ export function AboutSection() {
                 <div className="pt-6 border-t border-zinc-800/80">
                   <div className="text-white font-bold text-lg">Guille</div>
                   <div className="text-xs text-zinc-400 font-mono">
-                    Software Developer & Product Builder
+                    Desarrollador de Software & Creador de Productos
                   </div>
                   <div className="mt-4 flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-primary" />
                     <span className="text-[11px] font-mono text-primary">
-                      Comprometido con código que genera valor
+                      Comprometido con que tu negocio genere más valor
                     </span>
                   </div>
                 </div>

@@ -21,64 +21,64 @@ function WindowBar({ url, badge }: { url: string; badge?: string }) {
   );
 }
 
-export function XoraPedidosMockup() {
-  const orders = [
+export function CatalixMockup() {
+  const rows = [
     {
-      id: "#1082",
-      title: "Promo 2x Hamburguesa Smash + Papas",
-      meta: "Mesa 4 · Delivery WhatsApp",
-      status: "En cocina",
-      statusClass: "bg-amber-500/10 text-amber-400",
-    },
-    {
-      id: "#1081",
-      title: "Pizza Napolitana x2 + Bebidas",
-      meta: "Retiro en local",
-      status: "Entregado",
+      id: "#12",
+      title: "Catálogo: Panadería Don José",
+      meta: "24 productos · 3 variantes prom.",
+      status: "Publicado",
       statusClass: "bg-primary/10 text-primary",
     },
     {
-      id: "#1080",
-      title: "Combo Especial Almuerzo Ejecutivo",
-      meta: "Pago Mercado Pago confirmado",
-      status: "Completado",
+      id: "#11",
+      title: "Producto: Vigilante Docena",
+      meta: "WebP −92% · $4.500",
+      status: "Optimizado",
+      statusClass: "bg-amber-500/10 text-amber-400",
+    },
+    {
+      id: "#10",
+      title: "Pedido #883",
+      meta: "Cierre por WhatsApp · $18.240",
+      status: "Confirmado",
       statusClass: "bg-primary/10 text-primary",
     },
   ];
 
   return (
     <div className="w-full bg-[#0d0d12] rounded-2xl border border-border p-4 sm:p-6 shadow-2xl font-mono text-xs">
-      <WindowBar url="app.xora.com.ar/pedidos" badge="EN VIVO" />
+      <WindowBar url="catalix.app" badge="EN VIVO" />
 
       {/* Live stats con visuales heredados del template */}
       <div className="grid grid-cols-2 gap-4 mb-4">
         <div className="p-3 rounded-xl bg-zinc-900/90 border border-zinc-800">
-          <div className="text-[10px] text-zinc-500 mb-1">Pedidos hoy</div>
+          <div className="text-[10px] text-zinc-500 mb-1">Pedidos por WhatsApp</div>
           <div className="text-xl font-bold text-white">
             <AnimatedNumber end={1284} />
           </div>
         </div>
         <div className="p-3 rounded-xl bg-zinc-900/90 border border-zinc-800">
-          <div className="text-[10px] text-zinc-500 mb-1">Flujo en tiempo real</div>
+          <div className="text-[10px] text-zinc-500 mb-1">Actividad en tiempo real</div>
           <DotGraph color="green" height={28} freq1={0.35} freq2={0.12} freqT={0.7} speed={0.025} baseline={0.3} amplitude={0.5} />
         </div>
       </div>
 
       <div className="space-y-2.5">
-        {orders.map((order) => (
+        {rows.map((row) => (
           <div
-            key={order.id}
+            key={row.id}
             className="p-3 rounded-xl bg-zinc-900/90 border border-zinc-800 flex items-center justify-between gap-3"
           >
             <div className="flex items-center gap-3 min-w-0">
-              <span className="text-primary font-bold">{order.id}</span>
+              <span className="text-primary font-bold">{row.id}</span>
               <div className="min-w-0">
-                <div className="text-white text-xs font-sans font-medium truncate">{order.title}</div>
-                <div className="text-[11px] text-zinc-500">{order.meta}</div>
+                <div className="text-white text-xs font-sans font-medium truncate">{row.title}</div>
+                <div className="text-[11px] text-zinc-500">{row.meta}</div>
               </div>
             </div>
-            <span className={`px-2 py-1 rounded text-[10px] shrink-0 ${order.statusClass}`}>
-              {order.status}
+            <span className={`px-2 py-1 rounded text-[10px] shrink-0 ${row.statusClass}`}>
+              {row.status}
             </span>
           </div>
         ))}

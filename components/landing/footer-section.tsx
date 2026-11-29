@@ -98,7 +98,7 @@ export function FooterSection() {
             <div className="md:col-span-4">
               <a href="#" className="inline-flex items-center gap-2.5 font-mono font-bold tracking-wider mb-6">
                 <span className="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_10px_#00df8f] animate-pulse" />
-                <span className="text-sm sm:text-base text-white">GUILLE.DEV</span>
+                <span className="text-sm sm:text-base text-white">Guille Trobiani</span>
               </a>
 
               <p className="text-white/50 leading-relaxed mb-8 max-w-xs text-sm">
