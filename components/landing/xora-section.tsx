@@ -2,17 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
-
-const xoraTags = [
-  "● Sistemas a Medida",
-  "● Automatización & Agentes",
-  "● Webs de Alta Conversión",
-];
+import { useLang } from "./i18n/language-context";
 
 export function XoraSection() {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const { t } = useLang();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -61,18 +57,17 @@ export function XoraSection() {
 
           <div className="relative z-10 max-w-3xl">
             <div className="font-mono text-xs text-primary tracking-wider uppercase mb-3">
-              // EMPRESA & PRODUCT BUILDER
+              {t.xora.eyebrow}
             </div>
             <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-5">
-              También estoy construyendo Xora.
+              {t.xora.title}
             </h2>
             <p className="text-base sm:text-lg text-zinc-300 leading-relaxed mb-8">
-              Xora es mi empresa de desarrollo de software, enfocada en sistemas a medida,
-              desarrollo web, IA y automatización.
+              {t.xora.paragraph}
             </p>
 
             <div className="flex flex-wrap gap-2.5 mb-10">
-              {xoraTags.map((tag) => (
+              {t.xora.tags.map((tag) => (
                 <span
                   key={tag}
                   className="px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-primary/10 text-primary border border-primary/25"
@@ -88,7 +83,7 @@ export function XoraSection() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-white hover:bg-zinc-200 text-black font-bold text-sm transition-all hover:-translate-y-0.5 active:translate-y-0"
             >
-              Conocer Xora (xora.com.ar)
+              {t.xora.cta}
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>

@@ -10,10 +10,12 @@ import { XoraSection } from "@/components/landing/xora-section";
 import { FaqSection } from "@/components/landing/faq-section";
 import { ContactSection } from "@/components/landing/contact-section";
 import { FooterSection } from "@/components/landing/footer-section";
+import { LanguageProvider } from "@/components/landing/i18n/language-context";
 
 export default function Home() {
   return (
     <main className="relative min-h-screen overflow-x-hidden">
+      <LanguageProvider>
       <Navigation />
       <HeroSection />
       <ServicesSection />
@@ -25,6 +27,7 @@ export default function Home() {
       <FaqSection />
       <ContactSection />
       <FooterSection />
+      </LanguageProvider>
       <Toaster
         position="top-center"
         toastOptions={{

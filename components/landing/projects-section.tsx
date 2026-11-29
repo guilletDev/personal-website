@@ -3,43 +3,19 @@
 import { useEffect, useRef, useState } from "react";
 import { SectionHeader } from "./section-header";
 import { CatalixMockup, CostoReposteroMockup, MaryMasaMockup } from "./project-visuals";
+import { useLang } from "./i18n/language-context";
 
-const projects = [
-  {
-    category: "SAAS MULTI-TENANT & CATÁLOGOS DIGITALES",
-    name: "Catalix",
-    description:
-      "SaaS multi-tenant de catálogos digitales con panel de administración, compresión de imágenes WebP del lado del cliente, precios por variantes y cierre de pedidos por WhatsApp.",
-    tags: ["Next.js", "TypeScript", "Supabase", "WhatsApp API"],
-    cta: "Visitar catalix.app",
-    ctaHref: "https://catalix.app",
-    Visual: CatalixMockup,
-  },
-  {
-    category: "HERRAMIENTA DE GESTIÓN & ESCALABILIDAD",
-    name: "Costo Repostero",
-    description:
-      "Herramienta especializada para calcular costos exactos de ingredientes, mermas de producción y márgenes de ganancia reales en gastronomía dulce y panadería.",
-    tags: ["TypeScript", "React", "Calculadoras dinámicas", "Export PDF/Excel"],
-    cta: "Visitar costorepostero.com",
-    ctaHref: "https://www.costorepostero.com/",
-    Visual: CostoReposteroMockup,
-  },
-  {
-    category: "DESARROLLO WEB & CATÁLOGO DIGITAL",
-    name: "Mary a la Masa",
-    description:
-      "Catálogo digital de alta conversión y experiencia visual fluida para panadería artesanal. Optimizado para smartphones con ruteo directo a pedidos de WhatsApp.",
-    tags: ["Web Design", "Mobile First", "SEO Local", "Fast CDN"],
-    cta: "Visitar maryalamasa.com",
-    ctaHref: "https://maryalamasa.com/",
-    Visual: MaryMasaMockup,
-  },
+// Visual y enlace directo de cada proyecto (invariantes al idioma)
+const projectVisuals = [
+  { Visual: CatalixMockup, ctaHref: "https://catalix.app" },
+  { Visual: CostoReposteroMockup, ctaHref: "https://www.costorepostero.com/" },
+  { Visual: MaryMasaMockup, ctaHref: "https://maryalamasa.com/" },
 ];
 
 export function ProjectsSection() {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
+  const { t } = useLang();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -61,15 +37,15 @@ export function ProjectsSection() {
     >
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
         <SectionHeader
-          eyebrow="02 · TRABAJOS"
-          title="Trabajos reales, corriendo en producción."
-          description="Sistemas y webs desarrollados para resolver desafíos concretos de negocios distintos, funcionando hoy en producción y generando valor real."
+          eyebrow={t.trabajos.eyebrow}
+          title={t.trabajos.title}
+          description={t.trabajos.description}
           visible={isVisible}
         />
 
         <div className="space-y-12">
-          {projects.map((project, index) => {
-            const { Visual } = project;
+          {t.trabajos.items.map((project, index) => {
+            const { Visual, ctaHref } = projectVisuals[index];
             return (
               <article
                 key={project.name}
@@ -104,9 +80,9 @@ export function ProjectsSection() {
                     </div>
                     <div>
                       <a
-                        href={project.ctaHref}
-                        target={project.ctaHref.startsWith("http") ? "_blank" : undefined}
-                        rel={project.ctaHref.startsWith("http") ? "noopener noreferrer" : undefined}
+                        href={ctaHref}
+                        target={ctaHref.startsWith("http") ? "_blank" : undefined}
+                        rel={ctaHref.startsWith("http") ? "noopener noreferrer" : undefined}
                         className="inline-flex items-center gap-2 text-sm font-bold font-mono text-primary group-hover:translate-x-1 transition-transform"
                       >
                         <span>{project.cta}</span>
@@ -118,10 +94,10 @@ export function ProjectsSection() {
                   {/* Mockup visual — clickeable, redirige al sitio del proyecto */}
                   <div className="lg:col-span-6">
                     <a
-                      href={project.ctaHref}
-                      target={project.ctaHref.startsWith("http") ? "_blank" : undefined}
-                      rel={project.ctaHref.startsWith("http") ? "noopener noreferrer" : undefined}
-                      aria-label={`Visitar ${project.name}`}
+                      href={ctaHref}
+                      target={ctaHref.startsWith("http") ? "_blank" : undefined}
+                      rel={ctaHref.startsWith("http") ? "noopener noreferrer" : undefined}
+                      aria-label={project.cta}
                       className="block cursor-pointer"
                     >
                       <Visual />

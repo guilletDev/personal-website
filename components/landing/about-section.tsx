@@ -2,16 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-
-const bullets = [
-  "Soy desarrollador de software y estoy construyendo Xora, una empresa enfocada en crear software para negocios.",
-  "Me interesa entender el problema antes de pensar en la tecnología.",
-  "Trabajo en sistemas a medida, desarrollo web, automatización e IA.",
-];
+import { useLang } from "./i18n/language-context";
 
 export function AboutSection() {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
+  const { t } = useLang();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -42,9 +38,9 @@ export function AboutSection() {
             <div className="relative rounded-3xl bg-[#141419] border border-border p-6 overflow-hidden shadow-2xl">
               <div className="flex items-center justify-between mb-6 font-mono text-xs text-zinc-400">
                 <span className="px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-primary">
-                  Salta, Argentina
+                  {t.about.location}
                 </span>
-                <span className="text-zinc-500">Fundador & Creador de Productos</span>
+                <span className="text-zinc-500">{t.about.role1}</span>
               </div>
 
               <div className="aspect-[4/5] rounded-2xl bg-gradient-to-b from-zinc-800/60 to-zinc-950 border border-border p-6 flex flex-col justify-between relative overflow-hidden">
@@ -60,9 +56,11 @@ export function AboutSection() {
                     <br />
                     &nbsp;&nbsp;role: <span className="text-primary">'Founder @ Xora'</span>,
                     <br />
-                    &nbsp;&nbsp;focus: [<span className="text-primary">'Software'</span>,{" "}
-                    <span className="text-primary">'IA'</span>,{" "}
-                    <span className="text-primary">'Web'</span>],
+                    &nbsp;&nbsp;focus: [
+                    {t.about.codeFocus.map((f, i) => (
+                      <span key={f} className="text-primary">'{f}'{i < t.about.codeFocus.length - 1 ? ", " : ""}</span>
+                    ))}
+                    ],
                     <br />
                     &nbsp;&nbsp;available: <span className="text-orange-400">true</span>
                     <br />
@@ -73,12 +71,12 @@ export function AboutSection() {
                 <div className="pt-6 border-t border-zinc-800/80">
                   <div className="text-white font-bold text-lg">Guille</div>
                   <div className="text-xs text-zinc-400 font-mono">
-                    Desarrollador de Software & Creador de Productos
+                    {t.about.role2}
                   </div>
                   <div className="mt-4 flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-primary" />
                     <span className="text-[11px] font-mono text-primary">
-                      Comprometido con que tu negocio genere más valor
+                      {t.about.tagline}
                     </span>
                   </div>
                 </div>
@@ -94,13 +92,13 @@ export function AboutSection() {
               }`}
             >
               <div className="font-mono text-xs text-primary uppercase tracking-wider mb-3">
-                // 04 · SOBRE MÍ
+                {t.about.eyebrow}
               </div>
               <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-4">
-                Soy Guille.
+                {t.about.title}
               </h2>
               <h3 className="text-xl sm:text-2xl font-semibold text-zinc-300 mb-8 leading-snug">
-                Desarrollador de software y fundador enfocado en resolver problemas de negocio reales.
+                {t.about.subtitle}
               </h3>
             </div>
 
@@ -109,7 +107,7 @@ export function AboutSection() {
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               }`}
             >
-              {bullets.map((text) => (
+              {t.about.bullets.map((text) => (
                 <div key={text} className="flex items-start gap-3">
                   <span className="w-2 h-2 rounded-sm bg-primary mt-2 flex-shrink-0" />
                   <p>{text}</p>
@@ -125,7 +123,7 @@ export function AboutSection() {
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               }`}
             >
-              <span>Conectemos en LinkedIn</span>
+              <span>{t.about.linkedin}</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>

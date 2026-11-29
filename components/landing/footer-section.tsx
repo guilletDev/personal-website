@@ -2,22 +2,7 @@
 
 import { ArrowUpRight, Github, Linkedin, Twitter } from "lucide-react";
 import { useEffect, useRef } from "react";
-
-const footerLinks = {
-  Navegación: [
-    { name: "Inicio", href: "#" },
-    { name: "Servicios", href: "#servicios" },
-    { name: "Proyectos", href: "#proyectos" },
-    { name: "Sobre mí", href: "#sobre-mi" },
-    { name: "Xora", href: "#xora" },
-  ],
-  Servicios: [
-    { name: "Sistemas a medida", href: "#servicios" },
-    { name: "Desarrollo web", href: "#servicios" },
-    { name: "IA y automatización", href: "#servicios" },
-    { name: "Contacto", href: "#contacto" },
-  ],
-};
+import { useLang } from "./i18n/language-context";
 
 const socialLinks = [
   { name: "GitHub", href: "https://github.com", Icon: Github },
@@ -82,6 +67,8 @@ function AnimatedWaveCanvas() {
 }
 
 export function FooterSection() {
+  const { t } = useLang();
+
   return (
     <footer className="relative bg-[#070709]">
       {/* Onda esmeralda sutil */}
@@ -102,7 +89,7 @@ export function FooterSection() {
               </a>
 
               <p className="text-white/50 leading-relaxed mb-8 max-w-xs text-sm">
-                Software a medida, desarrollo web y automatizaciones con IA para negocios que buscan escalar de verdad.
+                {t.footer.description}
               </p>
 
               {/* Social Links */}
@@ -123,13 +110,13 @@ export function FooterSection() {
             </div>
 
             {/* Link Columns */}
-            {Object.entries(footerLinks).map(([title, links]) => (
-              <div key={title} className="md:col-span-3">
+            {t.footer.columns.map((column) => (
+              <div key={column.title} className="md:col-span-3">
                 <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-500 mb-6">
-                  {title}
+                  {column.title}
                 </h3>
                 <ul className="space-y-4">
-                  {links.map((link) => (
+                  {column.links.map((link) => (
                     <li key={link.name}>
                       <a
                         href={link.href}
@@ -147,7 +134,7 @@ export function FooterSection() {
             <div className="md:col-span-2 flex flex-col md:items-end justify-between">
               <div className="flex flex-col gap-4">
                 <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-500 md:text-right">
-                  Conectemos
+                  {t.footer.conectemos}
                 </h3>
                 <a
                   href="mailto:guilletdev@gmail.com"
@@ -160,7 +147,7 @@ export function FooterSection() {
                   href="#contacto"
                   className="inline-flex w-fit items-center gap-2 px-6 py-2.5 rounded-full bg-primary hover:bg-[#02c77f] text-primary-foreground font-bold text-xs transition-all shadow-[0_4px_18px_rgba(0,223,143,0.25)] hover:-translate-y-0.5"
                 >
-                  Hablemos
+                  {t.nav.cta}
                   <span aria-hidden="true">→</span>
                 </a>
               </div>
@@ -177,7 +164,7 @@ export function FooterSection() {
           <div className="flex items-center gap-4 text-sm text-white/30">
             <span className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-primary" />
-              Disponible para proyectos
+              {t.footer.available}
             </span>
             <span className="font-mono text-white/20">guillet.dev</span>
           </div>

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, ChevronDown, Mail } from "lucide-react";
 import { toast } from "sonner";
 import { SectionHeader } from "./section-header";
+import { useLang } from "./i18n/language-context";
 
 const inputClass =
   "w-full px-4 py-3.5 rounded-xl bg-zinc-900 text-white placeholder-zinc-500 border border-border focus:border-primary/50 focus:ring-2 focus:ring-primary/20 outline-none text-sm font-sans transition-all";
@@ -14,6 +15,7 @@ const labelClass =
 export function ContactSection() {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
+  const { t } = useLang();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -37,9 +39,9 @@ export function ContactSection() {
     const detalle = String(data.get("mensaje") || "").trim();
 
     const lines = [
-      `Hola Guille! Soy ${nombre}.`,
-      empresa ? `Mi negocio: ${empresa}.` : "",
-      `Plan/Servicio de interés: ${plan}.`,
+      t.contact.wa.greeting.replace("{nombre}", nombre),
+      empresa ? t.contact.wa.business.replace("{empresa}", empresa) : "",
+      t.contact.wa.plan.replace("{plan}", plan),
       detalle,
     ].filter(Boolean);
 
@@ -49,8 +51,8 @@ export function ContactSection() {
       "noopener,noreferrer"
     );
 
-    toast.success("¡Gracias! Te llevo a WhatsApp para enviar tu mensaje.", {
-      description: "Te voy a responder a la brevedad.",
+    toast.success(t.contact.toast.title, {
+      description: t.contact.toast.description,
     });
     form.reset();
   };
@@ -65,7 +67,7 @@ export function ContactSection() {
         <SectionHeader
           eyebrow="05 · CONTACTO"
           title="Hablemos."
-          description="Si tenés un proyecto en mente, querés contratar algún servicio o simplemente querés ver si hay algo para hacer juntos, escribime."
+          description={t.contact.description}
           visible={isVisible}
         />
 
@@ -86,7 +88,7 @@ export function ContactSection() {
               >
                 hola@guillet.dev
               </a>
-              <p className="text-xs text-zinc-500 font-mono">Respondo habitualmente en menos de 24 hs.</p>
+              <p className="text-xs text-zinc-500 font-mono">{t.contact.emailSubline}</p>
             </div>
           </div>
           <a
@@ -95,7 +97,7 @@ export function ContactSection() {
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary hover:bg-[#02c77f] text-primary-foreground font-bold text-sm transition-all shadow-[0_4px_18px_rgba(0,223,143,0.25)] hover:-translate-y-0.5 active:translate-y-0"
           >
-            Hablemos por WhatsApp
+            {t.contact.waButton}
             <ArrowRight className="w-4 h-4" />
           </a>
         </div>
@@ -110,26 +112,26 @@ export function ContactSection() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className={labelClass} htmlFor="nombre">
-                Nombre
+                {t.contact.labels.nombre}
               </label>
               <input
                 id="nombre"
                 name="nombre"
                 type="text"
                 required
-                placeholder="Tu nombre"
+                placeholder={t.contact.placeholders.nombre}
                 className={inputClass}
               />
             </div>
             <div>
               <label className={labelClass} htmlFor="empresa">
-                Empresa / negocio
+                {t.contact.labels.empresa}
               </label>
               <input
                 id="empresa"
                 name="empresa"
                 type="text"
-                placeholder="Tu empresa o emprendimiento"
+                placeholder={t.contact.placeholders.empresa}
                 className={inputClass}
               />
             </div>
@@ -137,20 +139,20 @@ export function ContactSection() {
 
           <div>
             <label className={labelClass} htmlFor="plan">
-              Plan / servicio de interés
+              {t.contact.labels.plan}
             </label>
             <div className="relative">
               <select
                 id="plan"
                 name="plan"
-                defaultValue="Otra consulta"
+                defaultValue={t.contact.defaultOption}
                 className={`${inputClass} appearance-none cursor-pointer pr-10`}
               >
-                <option value="Estándar" className="bg-zinc-900">Estándar</option>
-                <option value="Dinámica" className="bg-zinc-900">Dinámica</option>
-                <option value="Premium" className="bg-zinc-900">Premium</option>
-                <option value="A medida" className="bg-zinc-900">A medida</option>
-                <option value="Otra consulta" className="bg-zinc-900">Otra consulta</option>
+                {t.contact.options.map((option) => (
+                  <option key={option} value={option} className="bg-zinc-900">
+                    {option}
+                  </option>
+                ))}
               </select>
               <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-primary pointer-events-none" />
             </div>
@@ -158,14 +160,14 @@ export function ContactSection() {
 
           <div>
             <label className={labelClass} htmlFor="mensaje">
-              Contame sobre tu negocio
+              {t.contact.labels.mensaje}
             </label>
             <textarea
               id="mensaje"
               name="mensaje"
               required
               rows={4}
-              placeholder="Ej: tengo un emprendimiento o local y quiero mostrar mis productos y recibir consultas..."
+              placeholder={t.contact.placeholders.mensaje}
               className={`${inputClass} resize-none`}
             />
           </div>
@@ -174,7 +176,7 @@ export function ContactSection() {
             type="submit"
             className="w-full py-4 rounded-xl bg-primary hover:bg-[#02c77f] text-primary-foreground font-mono font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg hover:-translate-y-0.5 active:translate-y-0"
           >
-            <span>Enviar por WhatsApp</span>
+            <span>{t.contact.submit}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </form>

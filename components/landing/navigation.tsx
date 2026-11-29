@@ -3,21 +3,37 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Menu, X } from "lucide-react";
+import { useLang } from "./i18n/language-context";
 
-const navLinks = [
-  { name: "Inicio", href: "#" },
-  { name: "Servicios", href: "#servicios" },
-  { name: "Trabajos", href: "#proyectos" },
-  { name: "Planes", href: "#planes" },
-  { name: "Sobre mí", href: "#sobre-mi" },
-  { name: "Preguntas", href: "#preguntas" },
-  { name: "Contacto", href: "#contacto" },
-];
+function LangPill() {
+  const { lang, setLang } = useLang();
+
+  const option = (target: "es" | "en", label: string) => (
+    <button
+      type="button"
+      onClick={() => setLang(target)}
+      className={
+        lang === target
+          ? "px-2.5 py-0.5 rounded-full bg-primary text-primary-foreground font-bold cursor-pointer"
+          : "px-2.5 py-0.5 rounded-full hover:text-white cursor-pointer transition"
+      }
+    >
+      {label}
+    </button>
+  );
+
+  return (
+    <div className="flex items-center bg-zinc-900 border border-border rounded-full p-1 text-[11px] font-mono text-zinc-400">
+      {option("es", "ES")}
+      {option("en", "EN")}
+    </div>
+  );
+}
 
 export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [lang, setLang] = useState<"es" | "en">("es");
+  const { t } = useLang();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -58,7 +74,7 @@ export function Navigation() {
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-4 xl:gap-8">
-            {navLinks.map((link) => (
+            {t.nav.links.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
@@ -78,38 +94,14 @@ export function Navigation() {
 
           {/* Desktop CTA & Language Pill */}
           <div className="hidden lg:flex items-center gap-4">
-            {/* Language Pill — solo visual por ahora */}
-            <div className="flex items-center bg-zinc-900 border border-border rounded-full p-1 text-[11px] font-mono text-zinc-400">
-              <button
-                type="button"
-                onClick={() => setLang("es")}
-                className={
-                  lang === "es"
-                    ? "px-2.5 py-0.5 rounded-full bg-primary text-primary-foreground font-bold cursor-pointer"
-                    : "px-2.5 py-0.5 rounded-full hover:text-white cursor-pointer transition"
-                }
-              >
-                ES
-              </button>
-              <button
-                type="button"
-                onClick={() => setLang("en")}
-                className={
-                  lang === "en"
-                    ? "px-2.5 py-0.5 rounded-full bg-primary text-primary-foreground font-bold cursor-pointer"
-                    : "px-2.5 py-0.5 rounded-full hover:text-white cursor-pointer transition"
-                }
-              >
-                EN
-              </button>
-            </div>
+            <LangPill />
             <Button
               asChild
               size="sm"
               className="group rounded-full bg-primary hover:bg-[#02c77f] text-primary-foreground px-5 h-9 text-xs font-semibold shadow-[0_4px_18px_rgba(0,223,143,0.25)] hover:-translate-y-0.5 active:translate-y-0 transition-all"
             >
               <a href="#contacto">
-                Hablemos
+                {t.nav.cta}
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
               </a>
             </Button>
@@ -145,7 +137,7 @@ export function Navigation() {
         <div className="flex flex-col h-full px-8 pt-28 pb-8">
           {/* Navigation Links */}
           <div className="flex-1 flex flex-col justify-center gap-8">
-            {navLinks.map((link, i) => (
+            {t.nav.links.map((link, i) => (
               <a
                 key={link.name}
                 href={link.href}
@@ -162,33 +154,38 @@ export function Navigation() {
             ))}
           </div>
 
-          {/* Bottom CTAs */}
+          {/* Bottom: Language Pill + CTAs */}
           <div
-            className={`flex gap-4 pt-8 border-t border-border transition-all duration-500 ${
+            className={`pt-8 border-t border-border transition-all duration-500 ${
               isMobileMenuOpen
                 ? "opacity-100 translate-y-0"
                 : "opacity-0 translate-y-4"
             }`}
             style={{ transitionDelay: isMobileMenuOpen ? "450ms" : "0ms" }}
           >
-            <Button
-              asChild
-              className="group flex-1 bg-primary hover:bg-[#02c77f] text-primary-foreground rounded-full h-14 text-base font-semibold"
-            >
-              <a href="#contacto" onClick={() => setIsMobileMenuOpen(false)}>
-                Hablemos
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-              </a>
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              className="flex-1 rounded-full h-14 text-base"
-            >
-              <a href="#proyectos" onClick={() => setIsMobileMenuOpen(false)}>
-                Ver proyectos
-              </a>
-            </Button>
+            <div className="flex justify-center mb-6">
+              <LangPill />
+            </div>
+            <div className="flex gap-4">
+              <Button
+                asChild
+                className="group flex-1 bg-primary hover:bg-[#02c77f] text-primary-foreground rounded-full h-14 text-base font-semibold"
+              >
+                <a href="#contacto" onClick={() => setIsMobileMenuOpen(false)}>
+                  {t.nav.cta}
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                </a>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                className="flex-1 rounded-full h-14 text-base"
+              >
+                <a href="#proyectos" onClick={() => setIsMobileMenuOpen(false)}>
+                  {t.nav.ctaSecondary}
+                </a>
+              </Button>
+            </div>
           </div>
         </div>
       </div>

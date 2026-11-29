@@ -3,72 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
 import { SectionHeader } from "./section-header";
-
-const plans = [
-  {
-    name: "Estándar",
-    price: "US$ 349",
-    period: "pago único",
-    description: "Para que te encuentren y te consulten",
-    items: [
-      "Una página clara que explica qué hacés y por qué elegirte",
-      "Consultas directas por WhatsApp y formulario",
-      "Preparada para Google y para compartir en redes",
-      "Dominio y hosting el primer año",
-    ],
-    cta: "Empezar con Estándar",
-    waMessage: "Hola! Me interesa el plan Estándar para mi negocio.",
-    featured: false,
-  },
-  {
-    name: "Dinámica",
-    price: "US$ 749",
-    period: "pago único",
-    description: "Para mostrar tu oferta y mantenerla al día",
-    items: [
-      "Todo lo de la Estándar",
-      "Catálogo de productos o servicios",
-      "Panel simple para actualizar fotos y precios desde el celular",
-      "Hasta 5 secciones",
-    ],
-    cta: "Empezar con Dinámica",
-    waMessage: "Hola! Me interesa el plan Dinámica para mi negocio.",
-    featured: true,
-  },
-  {
-    name: "Premium",
-    price: "US$ 1.390",
-    period: "pago único",
-    description: "Para vender y cobrar online",
-    items: [
-      "Todo lo de la Dinámica",
-      "Carrito y cobro con Mercado Pago",
-      "Stock, pedidos y envíos en el mismo panel",
-      "Cupones y avisos automáticos por mail",
-    ],
-    cta: "Empezar con Premium",
-    waMessage: "Hola! Me interesa el plan Premium para vender y cobrar online.",
-    featured: false,
-  },
-  {
-    name: "A medida",
-    price: "A cotizar",
-    period: null,
-    description: "Para ideas que no entran en un plan",
-    items: [
-      "Apps y plataformas con usuarios propios",
-      "Inteligencia artificial aplicada a tu negocio",
-      "Integraciones con tus sistemas",
-      "Acompañamiento mensual opcional",
-    ],
-    cta: "Contame tu idea",
-    waMessage: "Hola! Tengo una idea que no entra en un plan y quiero contarte qué necesito.",
-    featured: false,
-  },
-];
-
-const impulsoWaMessage =
-  "Hola! Estoy lanzando un emprendimiento y quiero consultar por las condiciones especiales para negocios nuevos.";
+import { useLang } from "./i18n/language-context";
 
 const waLink = (message: string) =>
   `https://wa.me/543875274476?text=${encodeURIComponent(message)}`;
@@ -76,6 +11,7 @@ const waLink = (message: string) =>
 export function PlansSection() {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
+  const { t } = useLang();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -97,15 +33,15 @@ export function PlansSection() {
     >
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
         <SectionHeader
-          eyebrow="PLANES"
-          title="Elegí cómo querés empezar"
-          description="Todos los planes incluyen diseño propio, versión para celular, dominio y hosting el primer año. Si tu negocio crece, ampliamos sobre lo que ya tenés."
+          eyebrow={t.plans.eyebrow}
+          title={t.plans.title}
+          description={t.plans.description}
           visible={isVisible}
         />
 
         {/* Cards de planes */}
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-          {plans.map((plan, index) => (
+          {t.plans.items.map((plan, index) => (
             <div
               key={plan.name}
               className={`transition-all duration-1000 ${
@@ -122,7 +58,7 @@ export function PlansSection() {
               >
                 {plan.featured && (
                   <span className="self-center mb-5 px-3 py-1 rounded-full bg-primary text-primary-foreground text-[10px] font-mono font-bold tracking-wide">
-                    LA MÁS ELEGIDA
+                    {t.plans.badge}
                   </span>
                 )}
 
@@ -176,24 +112,22 @@ export function PlansSection() {
         >
           <div className="max-w-3xl">
             <div className="font-mono text-[11px] text-primary tracking-wider mb-2">
-              // IMPULSO INICIAL
+              {t.plans.impulso.eyebrow}
             </div>
             <h3 className="text-lg sm:text-xl font-bold text-white mb-2">
-              Un impulso para negocios que recién empiezan
+              {t.plans.impulso.title}
             </h3>
             <p className="text-sm text-zinc-400 leading-relaxed">
-              Si estás lanzando tu emprendimiento y el presupuesto todavía no acompaña, escribime.
-              Tengo condiciones especiales para negocios nuevos, para que arranques con una web
-              profesional desde el primer día.
+              {t.plans.impulso.text}
             </p>
           </div>
           <a
-            href={waLink(impulsoWaMessage)}
+            href={waLink(t.plans.impulso.waMessage)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center shrink-0 px-6 h-11 rounded-full border border-primary/40 text-primary hover:bg-primary hover:text-primary-foreground font-bold text-sm transition-all hover:-translate-y-0.5"
           >
-            Consultar condiciones
+            {t.plans.impulso.button}
           </a>
         </div>
       </div>

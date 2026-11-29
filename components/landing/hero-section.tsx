@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
+import { useLang } from "./i18n/language-context";
 
 function BlurWord({ word, trigger }: { word: string; trigger: number }) {
   const letters = word.split("");
@@ -104,29 +105,16 @@ function BlurWord({ word, trigger }: { word: string; trigger: number }) {
   );
 }
 
-const techCards = [
-  {
-    tag: "// TECNOLOGÍA",
-    indicator: <span className="w-2 h-2 rounded-full bg-emerald-500" />,
-    title: "Fullstack Moderno",
-    stack: "Next.js 15 · TypeScript · Tailwind · Node",
-  },
-  {
-    tag: "// AUTOMATIZACIÓN",
-    indicator: <span className="text-primary font-mono text-xs">⚡ API</span>,
-    title: "Agentes & Flujos IA",
-    stack: "OpenAI · n8n · WhatsApp Business API",
-  },
-  {
-    tag: "// BASE DE DATOS",
-    indicator: <span className="w-2 h-2 rounded-full bg-cyan-400" />,
-    title: "Escalabilidad & Datos",
-    stack: "PostgreSQL · Supabase · Redis · Cloudflare",
-  },
+// Indicadores visuales de las tarjetas (invariantes al idioma)
+const cardIndicators = [
+  <span key="tech" className="w-2 h-2 rounded-full bg-emerald-500" />,
+  <span key="api" className="text-primary font-mono text-xs">⚡ API</span>,
+  <span key="db" className="w-2 h-2 rounded-full bg-cyan-400" />,
 ];
 
 export function HeroSection() {
   const [isVisible, setIsVisible] = useState(false);
+  const { t } = useLang();
 
   useEffect(() => {
     setIsVisible(true);
@@ -148,11 +136,10 @@ export function HeroSection() {
               }`}
             >
               <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-zinc-500">
-                {/* EN (i18n futuro): "// SOFTWARE DEVELOPER · FOUNDER @XORA" */}
-                <span className="tracking-wider">// DESARROLLADOR DE SOFTWARE · FUNDADOR DE XORA</span>
+                <span className="tracking-wider">{t.hero.eyebrow}</span>
                 <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary text-[11px] font-medium tracking-wide">
                   <span className="w-1.5 h-1.5 rounded-full bg-primary animate-ping" />
-                  DISPONIBLE PARA PROYECTOS
+                  {t.hero.badge}
                 </span>
               </div>
             </div>
@@ -164,12 +151,12 @@ export function HeroSection() {
                   isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                 }`}
               >
-                Construyo sistemas <br className="hidden sm:inline" />
+                {t.hero.headline.pre} <br className="hidden sm:inline" />
                 <span className="inline-block">
-                  <BlurWord word="a medida" trigger={0} />
+                  <BlurWord word={t.hero.headline.highlight} trigger={0} />
                 </span>{" "}
-                y webs <br className="hidden sm:inline" />
-                para negocios<span className="typing-cursor" />
+                {t.hero.headline.mid} <br className="hidden sm:inline" />
+                {t.hero.headline.post}<span className="typing-cursor" />
               </h1>
             </div>
 
@@ -179,7 +166,7 @@ export function HeroSection() {
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               }`}
             >
-              Desarrollo software para resolver necesidades concretas de cada negocio. Del diagnóstico a producción, trabajando directo con vos, sin intermediarios ni humo.
+              {t.hero.paragraph}
             </p>
 
             {/* CTAs */}
@@ -192,21 +179,21 @@ export function HeroSection() {
                 href="#contacto"
                 className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-primary hover:bg-[#02c77f] text-primary-foreground font-bold text-sm sm:text-base transition-all shadow-[0_4px_22px_rgba(0,223,143,0.3)] hover:-translate-y-0.5 active:translate-y-0"
               >
-                Hablemos de tu proyecto
+                {t.hero.ctaPrimary}
                 <ArrowRight className="w-4 h-4" />
               </a>
               <a
                 href="#proyectos"
                 className="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-card hover:bg-[#18181f] text-zinc-300 hover:text-white border border-border font-semibold text-sm sm:text-base transition-all"
               >
-                Ver proyectos
+                {t.hero.ctaSecondary}
               </a>
             </div>
           </div>
 
           {/* Hero Right: Interactive Technical Stack Badges */}
           <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-center lg:items-end justify-center gap-4">
-            {techCards.map((card, i) => (
+            {t.hero.cards.map((card, i) => (
               <div
                 key={card.tag}
                 className={`w-full max-w-[280px] transition-all duration-1000 ${
@@ -217,7 +204,7 @@ export function HeroSection() {
                 <div className="w-full p-4 rounded-2xl bg-card/90 border border-border hover:border-primary/40 backdrop-blur-md transition-all duration-300 hover:-translate-y-1">
                   <div className="flex items-center justify-between mb-2">
                     <span className="font-mono text-[11px] text-zinc-500">{card.tag}</span>
-                    {card.indicator}
+                    {cardIndicators[i]}
                   </div>
                   <div className="text-sm font-semibold text-white">{card.title}</div>
                   <div className="text-xs text-zinc-400 mt-1">{card.stack}</div>

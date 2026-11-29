@@ -2,34 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SectionHeader } from "./section-header";
-
-const steps = [
-  {
-    number: "01",
-    title: "Entender",
-    description: "Conocer el negocio, el problema y qué necesita realmente.",
-  },
-  {
-    number: "02",
-    title: "Diseñar",
-    description: "Definir la solución antes de empezar a construir.",
-  },
-  {
-    number: "03",
-    title: "Construir",
-    description: "Desarrollar y probar el software.",
-  },
-  {
-    number: "04",
-    title: "Lanzar",
-    description: "Poner la solución en funcionamiento y seguir mejorándola.",
-  },
-];
+import { useLang } from "./i18n/language-context";
 
 export function ProcessSection() {
   const [activeStep, setActiveStep] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
+  const { t } = useLang();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -45,10 +24,10 @@ export function ProcessSection() {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setActiveStep((prev) => (prev + 1) % steps.length);
+      setActiveStep((prev) => (prev + 1) % t.process.steps.length);
     }, 6000);
     return () => clearInterval(interval);
-  }, []);
+  }, [t.process.steps.length]);
 
   return (
     <section
@@ -60,15 +39,15 @@ export function ProcessSection() {
 
       <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
         <SectionHeader
-          eyebrow="03 · PROCESO"
-          title="Del problema al software."
-          description="Trabajo directo, alcance cerrado y entregado en semanas, no en meses."
+          eyebrow={t.process.eyebrow}
+          title={t.process.title}
+          description={t.process.description}
           visible={isVisible}
         />
 
         {/* 4 etapas numeradas */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 mb-16">
-          {steps.map((step, index) => (
+          {t.process.steps.map((step, index) => (
             <button
               key={step.number}
               type="button"
@@ -92,7 +71,7 @@ export function ProcessSection() {
                 >
                   {step.number}
                 </span>
-                <span className="font-mono text-[11px] text-zinc-500">FASE {step.number}</span>
+                <span className="font-mono text-[11px] text-zinc-500">{t.process.phaseLabel} {step.number}</span>
                 <div className="flex-1 h-px bg-white/10 overflow-hidden">
                   {activeStep === index && (
                     <div className="h-full bg-primary/50 animate-progress" />
@@ -126,7 +105,7 @@ export function ProcessSection() {
             href="#contacto"
             className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-primary hover:bg-[#02c77f] text-primary-foreground font-bold text-sm sm:text-base transition-all shadow-[0_4px_20px_rgba(0,223,143,0.3)] hover:-translate-y-0.5 active:translate-y-0"
           >
-            Empecemos a trabajar juntos
+            {t.process.cta}
             <span aria-hidden="true">→</span>
           </a>
         </div>

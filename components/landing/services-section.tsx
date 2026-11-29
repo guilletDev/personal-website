@@ -4,31 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { SectionHeader } from "./section-header";
 import { ParticleVisualization } from "./viz";
-
-const services = [
-  {
-    number: "01",
-    title: "Sistemas a medida",
-    description: "Software diseñado alrededor de cómo trabaja cada negocio.",
-    tags: ["Gestión", "Dashboards", "Integraciones"],
-  },
-  {
-    number: "02",
-    title: "Desarrollo web",
-    description: "Sitios y experiencias web para negocios, empresas y productos.",
-    tags: ["Landing pages", "Catálogos", "SEO"],
-  },
-  {
-    number: "03",
-    title: "IA y automatización",
-    description: "Automatización de tareas e integración de herramientas para mejorar procesos.",
-    tags: ["Agentes IA", "Workflows", "APIs"],
-  },
-];
+import { useLang } from "./i18n/language-context";
 
 export function ServicesSection() {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
+  const { t } = useLang();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -56,14 +37,14 @@ export function ServicesSection() {
 
       <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
         <SectionHeader
-          eyebrow="01 · SERVICIOS"
-          title="Software pensado para problemas reales."
-          description="Soluciones a medida para empresas que quieren moverse más rápido y sin fricciones."
+          eyebrow={t.services.eyebrow}
+          title={t.services.title}
+          description={t.services.description}
           visible={isVisible}
         />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {services.map((service, index) => (
+          {t.services.items.map((service, index) => (
             <div
               key={service.number}
               className={`group flex flex-col justify-between p-8 rounded-2xl bg-[#141419] border border-border hover:border-primary/50 transition-all duration-300 glow-mint-hover ${
@@ -98,7 +79,7 @@ export function ServicesSection() {
                   href="#contacto"
                   className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-primary group-hover:underline"
                 >
-                  <span>Quiero este servicio</span>
+                  <span>{t.services.cardCta}</span>
                   <span aria-hidden="true">→</span>
                 </a>
               </div>

@@ -16,8 +16,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  // EN (i18n futuro): "Guille Trobiani — Software Developer & Founder of Xora"
-  title: 'Guille Trobiani — Desarrollador de Software & Xora',
+  // EN (i18n futuro): "Guille Trobiani — Software Developer"
+  title: 'Guille Trobiani — Desarrollador de Software',
   description: 'Construyo sistemas a medida y webs para negocios. Del diagnóstico a producción, trabajando directo con vos.',
 }
 
