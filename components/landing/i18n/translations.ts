@@ -201,9 +201,21 @@ const es = {
     tagline: "Comprometido con que tu negocio genere más valor",
     codeFocus: ["Software", "IA", "Web"],
     bullets: [
-      "Soy desarrollador de software y estoy construyendo Xora, una empresa enfocada en crear software para negocios.",
-      "Me interesa entender el problema antes de pensar en la tecnología.",
-      "Trabajo en sistemas a medida, desarrollo web, automatización e IA.",
+      [
+        { text: "Fundador de ", hl: false },
+        { text: "Xora", hl: true },
+        { text: ", empresa dedicada a construir sistemas a medida, automatizaciones e infraestructura web para negocios que buscan escalar.", hl: false },
+      ],
+      [
+        { text: "Me interesa entender a fondo el problema antes de escribir tecnología: ", hl: false },
+        { text: "la mejor solución suele ser la más simple, rápida y robusta.", hl: true },
+      ],
+      [
+        { text: "Especializado en arquitecturas fullstack modernas (Next.js, Node, Python, TypeScript), integraciones de APIs complejas y agentes de IA aplicados a flujos operativos.", hl: false },
+      ],
+      [
+        { text: "Trabajo directo con dueños y líderes de producto. Comunicación transparente, tiempos claros y entregas sin burocracia de por medio.", hl: false },
+      ],
     ],
     linkedin: "Conectemos en LinkedIn",
   },
@@ -509,16 +521,28 @@ const en: typeof es = {
   about: {
     eyebrow: "// 04 · ABOUT ME",
     title: "I'm Guille.",
-    subtitle: "A software developer and founder focused on solving real business problems.",
+    subtitle: "Software developer and founder focused on solving real business problems.",
     location: "Salta, Argentina",
     role1: "Founder & Product Builder",
     role2: "Software Developer & Product Builder",
     tagline: "Committed to making your business generate more value",
     codeFocus: ["Software", "AI", "Web"],
     bullets: [
-      "I'm a software developer building Xora, a company focused on creating software for businesses.",
-      "I care about understanding the problem before thinking about the technology.",
-      "I work on custom systems, web development, automation, and AI.",
+      [
+        { text: "Founder of ", hl: false },
+        { text: "Xora", hl: true },
+        { text: ", a company dedicated to building custom systems, automations, and web infrastructure for businesses looking to scale.", hl: false },
+      ],
+      [
+        { text: "I care about deeply understanding the problem before writing any code: ", hl: false },
+        { text: "the best solution is usually the simplest, fastest, and most robust one.", hl: true },
+      ],
+      [
+        { text: "Specialized in modern fullstack architectures (Next.js, Node, Python, TypeScript), complex API integrations, and AI agents applied to operational workflows.", hl: false },
+      ],
+      [
+        { text: "I work directly with founders and product leaders. Transparent communication, clear timelines, and deliveries without unnecessary bureaucracy.", hl: false },
+      ],
     ],
     linkedin: "Let's connect on LinkedIn",
   },

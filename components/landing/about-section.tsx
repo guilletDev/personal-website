@@ -97,7 +97,7 @@ export function AboutSection() {
               <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-4">
                 {t.about.title}
               </h2>
-              <h3 className="text-xl sm:text-2xl font-semibold text-zinc-300 mb-8 leading-snug">
+              <h3 className="text-xl sm:text-2xl font-semibold text-white mb-8 leading-snug">
                 {t.about.subtitle}
               </h3>
             </div>
@@ -107,16 +107,26 @@ export function AboutSection() {
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               }`}
             >
-              {t.about.bullets.map((text) => (
-                <div key={text} className="flex items-start gap-3">
+              {t.about.bullets.map((segments, i) => (
+                <div key={i} className="flex items-start gap-3">
                   <span className="w-2 h-2 rounded-sm bg-primary mt-2 flex-shrink-0" />
-                  <p>{text}</p>
+                  <p>
+                    {segments.map((segment, j) =>
+                      segment.hl ? (
+                        <span key={j} className="text-white font-medium">
+                          {segment.text}
+                        </span>
+                      ) : (
+                        <span key={j}>{segment.text}</span>
+                      )
+                    )}
+                  </p>
                 </div>
               ))}
             </div>
 
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/guillermo-trobiani-b93641305/"
               target="_blank"
               rel="noopener noreferrer"
               className={`inline-flex items-center gap-2 font-mono text-sm font-bold text-primary hover:underline transition-all duration-1000 delay-300 ${
