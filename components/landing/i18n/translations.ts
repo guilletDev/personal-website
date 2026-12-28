@@ -142,8 +142,8 @@ const es = {
       },
       {
         name: "Premium",
-        price: "US$ 1.390",
-        period: "pago único",
+        price: "Desde US$ 1.500",
+        period: null,
         description: "Para vender y cobrar online",
         items: [
           "Todo lo de la Dinámica",
@@ -473,8 +473,8 @@ const en: typeof es = {
       },
       {
         name: "Premium",
-        price: "US$ 1.390",
-        period: "one-time payment",
+        price: "From US$ 1,500",
+        period: null,
         description: "To sell and charge online",
         items: [
           "Everything in Dynamic",
